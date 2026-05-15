@@ -703,7 +703,7 @@
                         <h2 class="text-2xl font-bold text-navy border-l-4 border-teal pl-4 mb-6 uppercase">Social Media & Conceptual Creatives</h2>
                         
                         <!-- INSTAGRAM EMBEDS HORIZONTAL SCROLL -->
-                        <div class="flex overflow-x-auto gap-6 pb-8 snap-x scrollbar-hide items-center">
+                        <div id="insta-gallery" class="flex overflow-x-auto gap-6 pb-8 snap-x scrollbar-hide items-center transition-all duration-500">
                             
                             <!-- 1st Photo -->
                             <div class="flex-shrink-0 w-[330px] md:w-[350px] snap-center">
@@ -1216,6 +1216,43 @@
                         btn.disabled = false;
                     }, 1500);
                 });
+            }
+
+            // Instagram Gallery Auto-Scroll Logic
+            const instaGallery = document.getElementById('insta-gallery');
+            let autoScrollInterval;
+            
+            function startAutoScroll() {
+                // Clear any existing interval to prevent duplicates
+                clearInterval(autoScrollInterval);
+                
+                autoScrollInterval = setInterval(() => {
+                    // Skip if the gallery doesn't exist or is currently hidden (on another SPA view)
+                    if (!instaGallery || instaGallery.offsetParent === null) return; 
+                    
+                    const maxScrollLeft = instaGallery.scrollWidth - instaGallery.clientWidth;
+                    
+                    // If reached the end (with a 10px buffer), scroll back to start
+                    if (instaGallery.scrollLeft >= maxScrollLeft - 10) {
+                        instaGallery.scrollTo({ left: 0, behavior: 'smooth' });
+                    } else {
+                        // Scroll right by approximately one slide width (CSS snap-x aligns it perfectly)
+                        instaGallery.scrollBy({ left: 360, behavior: 'smooth' });
+                    }
+                }, 3500); // Scrolls every 2.3 seconds
+            }
+
+            function stopAutoScroll() {
+                clearInterval(autoScrollInterval);
+            }
+
+            // Initialize auto-scroll and setup pause-on-hover/interaction
+            if (instaGallery) {
+                startAutoScroll();
+                instaGallery.addEventListener('mouseenter', stopAutoScroll);
+                instaGallery.addEventListener('mouseleave', startAutoScroll);
+                instaGallery.addEventListener('touchstart', stopAutoScroll, {passive: true});
+                instaGallery.addEventListener('touchend', startAutoScroll, {passive: true});
             }
         });
     </script>
