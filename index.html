@@ -462,24 +462,24 @@
                             <h2 class="text-3xl font-bold text-navy mb-2">Send Us a Message</h2>
                             <p class="text-gray-600 mb-8">Select the relevant department and we'll get back to you within 24 hours.</p>
                             
-                            <form id="contactForm" class="space-y-6">
+                            <form id="contactForm" action="https://formspree.io/f/xykoqaob" method="POST" class="space-y-6">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div>
                                         <label class="block text-sm font-bold text-navy mb-2">Full Name</label>
-                                        <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal transition-shadow">
+                                        <input type="text" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal transition-shadow">
                                     </div>
                                     <div>
                                         <label class="block text-sm font-bold text-navy mb-2">Email Address</label>
-                                        <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal transition-shadow">
+                                        <input type="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal transition-shadow">
                                     </div>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-bold text-navy mb-2">Phone Number</label>
-                                    <input type="tel" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal transition-shadow">
+                                    <input type="tel" name="phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal transition-shadow">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-bold text-navy mb-2">Subject / Department</label>
-                                    <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal transition-shadow bg-white">
+                                    <select name="department" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal transition-shadow bg-white">
                                         <option>General Inquiry</option>
                                         <option>Rewave Solutions (Marketing)</option>
                                         <option>Accounting Advisor (Finance)</option>
@@ -489,7 +489,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-sm font-bold text-navy mb-2">Your Message</label>
-                                    <textarea rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal transition-shadow resize-none"></textarea>
+                                    <textarea name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal transition-shadow resize-none"></textarea>
                                 </div>
                                 <button type="submit" class="w-full py-4 bg-navy text-white font-bold rounded-lg hover:bg-teal transition-colors shadow-md flex justify-center items-center gap-2">
                                     Send Message <i class="fas fa-paper-plane"></i>
@@ -505,31 +505,32 @@
                                         <div class="w-10 h-10 rounded-full bg-teal/20 flex items-center justify-center flex-shrink-0 text-teal"><i class="fas fa-map-marker-alt"></i></div>
                                         <div>
                                             <h4 class="font-bold mb-1">Our Location</h4>
-                                            <p class="text-gray-300 text-sm">Level 5, Corporate Tower,<br>Colombo 03, Sri Lanka</p>
+                                            <p class="text-gray-300 text-sm">22/5, Biyagama Road,<br>Kelaniya, Colombo, Sri Lanka</p>
                                         </div>
                                     </div>
                                     <div class="flex items-start gap-4">
                                         <div class="w-10 h-10 rounded-full bg-teal/20 flex items-center justify-center flex-shrink-0 text-teal"><i class="fas fa-phone-alt"></i></div>
                                         <div>
                                             <h4 class="font-bold mb-1">Phone</h4>
-                                            <p class="text-gray-300 text-sm">+94 (77) 123-4567<br>+94 (11) 234-5678</p>
+                                            <p class="text-gray-300 text-sm">+94 78 989 8498</p>
                                         </div>
                                     </div>
                                     <div class="flex items-start gap-4">
                                         <div class="w-10 h-10 rounded-full bg-teal/20 flex items-center justify-center flex-shrink-0 text-teal"><i class="fas fa-envelope"></i></div>
                                         <div>
                                             <h4 class="font-bold mb-1">Email</h4>
-                                            <p class="text-gray-300 text-sm break-all">info@360management.com</p>
+                                            <p class="text-gray-300 text-sm break-all">contact@360management.lk</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             
-                            <div class="h-64 bg-gray-200 rounded-2xl overflow-hidden relative shadow-md">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center text-gray-500">
-                                    <i class="fas fa-map-marked-alt text-4xl mb-2 text-gray-400"></i>
-                                    <span class="font-bold">Google Maps Integration</span>
-                                </div>
+                            <!-- Google Maps Implementation -->
+                            <div class="h-64 bg-gray-200 rounded-2xl overflow-hidden relative shadow-md group">
+                                <iframe src="https://maps.google.com/maps?q=22/5,Biyagama%20Road,%20Kelaniya,%20Colombo,%20Srilanka&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                                <a href="https://maps.app.goo.gl/neCuWy6PdRMrqXZZ6" target="_blank" class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-navy text-white px-5 py-2.5 rounded-full shadow-lg font-bold text-sm hover:bg-teal transition-colors flex items-center gap-2 transform hover:scale-105">
+                                    <i class="fas fa-directions"></i> Get Directions
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -538,7 +539,7 @@
         </section>
 
         <!-- ==========================================
-             BRAND DETAILS: REWAVE SOLUTIONS (COMPLETELY OVERHAULED)
+             BRAND DETAILS: REWAVE SOLUTIONS
              ========================================== -->
         <section id="view-brand-rewave" class="page-view bg-lightbg pb-24">
             
@@ -809,8 +810,8 @@
                             <p class="flex items-center gap-3"><i class="fas fa-envelope text-teal"></i> rewaveinfo@gmail.com</p>
                             <p class="flex items-center gap-3"><i class="fas fa-phone text-teal"></i> 076 637 67 56</p>
                             <div class="flex gap-4 mt-4 pt-4 border-t border-white/10">
-                                <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-xl"></i> Rewave Solutions</a>
-                                <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i> rewavesolutions</a>
+                                <a href="https://www.facebook.com/profile.php?id=61571973361838" target="_blank" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-xl"></i> Rewave Solutions</a>
+                                <a href="https://www.instagram.com/rewavesolutions/" target="_blank" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i> rewavesolutions</a>
                             </div>
                         </div>
                     </div>
@@ -1052,27 +1053,27 @@
                 <div>
                     <h4 class="text-lg font-bold text-white mb-6">Contact Info</h4>
                     <ul class="space-y-3 text-gray-400 text-sm">
-                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt mt-1 text-teal"></i> Level 5, Corporate Tower, Colombo 03</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-teal"></i> +94 (77) 123-4567</li>
-                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-teal"></i> info@360management.com</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt mt-1 text-teal"></i> 22/5, Biyagama Road, Kelaniya, Colombo, Sri Lanka</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-teal"></i> +94 78 989 8498</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-teal"></i> contact@360management.lk</li>
                     </ul>
                 </div>
             </div>
             
             <div class="border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
-                <p>&copy; <span id="currentYear"></span> 360 Management (Pvt) Ltd. All rights reserved.</p>
+                <p>&copy; <span id="currentYear"></span> Web design & development by Growth Gen | 360 Management (Pvt) Ltd. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/94771234567" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-[0_4px_15px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform z-50" aria-label="Chat on WhatsApp">
+    <a href="https://wa.me/94789898498" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-[0_4px_15px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform z-50" aria-label="Chat on WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
     <!-- Notification Toast -->
-    <div id="notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-navy text-white px-6 py-4 rounded-lg shadow-2xl z-[100] flex items-center gap-3 border-l-4 border-teal">
-        <i class="fas fa-check-circle text-teal text-xl"></i>
+    <div id="notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-navy text-white px-6 py-4 rounded-lg shadow-2xl z-[100] flex items-center gap-3 border-l-4 border-teal transition-colors duration-300">
+        <i class="fas fa-check-circle text-white text-xl"></i>
         <span id="notif-text" class="font-bold tracking-wide">Message sent successfully!</span>
     </div>
 
@@ -1184,26 +1185,69 @@
                 });
             }
 
-            // Contact Form Handling
+            // Contact Form Handling with Formspree Integration via AJAX
             const contactForm = document.getElementById('contactForm');
             if (contactForm) {
                 contactForm.addEventListener('submit', (e) => {
                     e.preventDefault();
                     const btn = contactForm.querySelector('button[type="submit"]');
                     const originalText = btn.innerHTML;
+                    const notif = document.getElementById('notification');
+                    const notifText = document.getElementById('notif-text');
+                    const notifIcon = notif.querySelector('i');
                     
                     btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending...';
                     btn.disabled = true;
+
+                    const formData = new FormData(contactForm);
                     
-                    setTimeout(() => {
-                        const notif = document.getElementById('notification');
-                        notif.classList.add('show');
-                        setTimeout(() => notif.classList.remove('show'), 4000);
+                    fetch(contactForm.action, {
+                        method: contactForm.method,
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    }).then(response => {
+                        if (response.ok) {
+                            notifText.innerText = "Message sent successfully!";
+                            notif.classList.replace('border-red-500', 'border-teal');
+                            notifIcon.className = "fas fa-check-circle text-teal text-xl";
+                            
+                            notif.classList.add('show');
+                            setTimeout(() => notif.classList.remove('show'), 4000);
+                            
+                            contactForm.reset();
+                        } else {
+                            notifText.innerText = "Oops! Problem submitting form.";
+                            notif.classList.replace('border-teal', 'border-red-500');
+                            notifIcon.className = "fas fa-exclamation-circle text-red-500 text-xl";
+                            
+                            notif.classList.add('show');
+                            setTimeout(() => {
+                                notif.classList.remove('show');
+                                setTimeout(() => {
+                                    notif.classList.replace('border-red-500', 'border-teal');
+                                    notifIcon.className = "fas fa-check-circle text-teal text-xl";
+                                }, 400);
+                            }, 4000);
+                        }
+                    }).catch(error => {
+                        notifText.innerText = "Oops! Problem submitting form.";
+                        notif.classList.replace('border-teal', 'border-red-500');
+                        notifIcon.className = "fas fa-exclamation-circle text-red-500 text-xl";
                         
-                        contactForm.reset();
+                        notif.classList.add('show');
+                        setTimeout(() => {
+                            notif.classList.remove('show');
+                            setTimeout(() => {
+                                notif.classList.replace('border-red-500', 'border-teal');
+                                notifIcon.className = "fas fa-check-circle text-teal text-xl";
+                            }, 400);
+                        }, 4000);
+                    }).finally(() => {
                         btn.innerHTML = originalText;
                         btn.disabled = false;
-                    }, 1500);
+                    });
                 });
             }
 
