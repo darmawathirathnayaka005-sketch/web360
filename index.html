@@ -763,11 +763,24 @@
                             <h2 class="text-2xl font-bold text-gold mb-6 relative z-10 uppercase">Reels & Video Campaigns</h2>
                             <p class="text-gray-300 mb-6 relative z-10">We engineer viral short-form content optimized for Instagram and TikTok algorithms.</p>
                             
-                            <div class="flex justify-center relative z-10">
-                                <!-- Reel Embed -->
-                                <div class="relative w-[267px] h-[476px] rounded-2xl border-[5px] border-gray-800 shadow-[0_0_20px_rgba(0,0,0,0.4)] overflow-hidden bg-black mx-auto transform hover:scale-105 transition-transform duration-300">
+                            <!-- REELS HORIZONTAL SCROLL -->
+                            <div id="reels-gallery" class="flex overflow-x-auto gap-6 pb-4 snap-x scrollbar-hide relative z-10 items-center transition-all duration-500">
+                                
+                                <!-- Reel 1 -->
+                                <div class="flex-shrink-0 relative w-[267px] h-[476px] rounded-2xl border-[5px] border-gray-800 shadow-[0_0_20px_rgba(0,0,0,0.4)] overflow-hidden bg-black transform hover:scale-105 transition-transform duration-300 snap-center">
                                     <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1701986137136756%2F&show_text=false&width=267&t=0&autoplay=1&mute=1" width="267" height="476" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" class="w-full h-full"></iframe>
                                 </div>
+
+                                <!-- Reel 2 -->
+                                <div class="flex-shrink-0 relative w-[267px] h-[476px] rounded-2xl border-[5px] border-gray-800 shadow-[0_0_20px_rgba(0,0,0,0.4)] overflow-hidden bg-black transform hover:scale-105 transition-transform duration-300 snap-center">
+                                    <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F588836453639349%2F&show_text=false&width=267&t=0&autoplay=1&mute=1" width="267" height="476" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" class="w-full h-full"></iframe>
+                                </div>
+
+                                <!-- Reel 3 -->
+                                <div class="flex-shrink-0 relative w-[267px] h-[476px] rounded-2xl border-[5px] border-gray-800 shadow-[0_0_20px_rgba(0,0,0,0.4)] overflow-hidden bg-black transform hover:scale-105 transition-transform duration-300 snap-center">
+                                    <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2220656111789700%2F&show_text=false&width=267&t=0&autoplay=1&mute=1" width="267" height="476" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" class="w-full h-full"></iframe>
+                                </div>
+
                             </div>
 
                         </div>
@@ -1194,42 +1207,48 @@
                 });
             }
 
-            // Instagram Gallery Auto-Scroll Logic
-            const instaGallery = document.getElementById('insta-gallery');
-            let autoScrollInterval;
-            
-            function startAutoScroll() {
-                // Clear any existing interval to prevent duplicates
-                clearInterval(autoScrollInterval);
+            // Generalized Auto-Scroll Logic for Galleries
+            function setupAutoScroll(galleryId, scrollAmount, intervalTime) {
+                const gallery = document.getElementById(galleryId);
+                if (!gallery) return;
                 
-                autoScrollInterval = setInterval(() => {
-                    // Skip if the gallery doesn't exist or is currently hidden (on another SPA view)
-                    if (!instaGallery || instaGallery.offsetParent === null) return; 
+                let autoScrollInterval;
+                
+                function startAutoScroll() {
+                    // Clear any existing interval to prevent duplicates
+                    clearInterval(autoScrollInterval);
                     
-                    const maxScrollLeft = instaGallery.scrollWidth - instaGallery.clientWidth;
-                    
-                    // If reached the end (with a 10px buffer), scroll back to start
-                    if (instaGallery.scrollLeft >= maxScrollLeft - 10) {
-                        instaGallery.scrollTo({ left: 0, behavior: 'smooth' });
-                    } else {
-                        // Scroll right by approximately one slide width (CSS snap-x aligns it perfectly)
-                        instaGallery.scrollBy({ left: 360, behavior: 'smooth' });
-                    }
-                }, 3500); // Scrolls every 3.5 seconds
-            }
+                    autoScrollInterval = setInterval(() => {
+                        // Skip if the gallery is currently hidden (on another SPA view)
+                        if (gallery.offsetParent === null) return; 
+                        
+                        const maxScrollLeft = gallery.scrollWidth - gallery.clientWidth;
+                        
+                        // If reached the end (with a 10px buffer), scroll back to start
+                        if (gallery.scrollLeft >= maxScrollLeft - 10) {
+                            gallery.scrollTo({ left: 0, behavior: 'smooth' });
+                        } else {
+                            // Scroll right by the specified amount
+                            gallery.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                        }
+                    }, intervalTime);
+                }
 
-            function stopAutoScroll() {
-                clearInterval(autoScrollInterval);
-            }
+                function stopAutoScroll() {
+                    clearInterval(autoScrollInterval);
+                }
 
-            // Initialize auto-scroll and setup pause-on-hover/interaction
-            if (instaGallery) {
+                // Initialize and setup pause-on-hover/interaction
                 startAutoScroll();
-                instaGallery.addEventListener('mouseenter', stopAutoScroll);
-                instaGallery.addEventListener('mouseleave', startAutoScroll);
-                instaGallery.addEventListener('touchstart', stopAutoScroll, {passive: true});
-                instaGallery.addEventListener('touchend', startAutoScroll, {passive: true});
+                gallery.addEventListener('mouseenter', stopAutoScroll);
+                gallery.addEventListener('mouseleave', startAutoScroll);
+                gallery.addEventListener('touchstart', stopAutoScroll, {passive: true});
+                gallery.addEventListener('touchend', startAutoScroll, {passive: true});
             }
+
+            // Initialize auto-scroll for both galleries
+            setupAutoScroll('insta-gallery', 360, 3500);
+            setupAutoScroll('reels-gallery', 290, 3500);
         });
     </script>
 </body>
